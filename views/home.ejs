@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />                             
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <img src="/images/logo.webp" alt="logo">
+
+            <div class="search">
+                <input type="search" id="userInput">
+                <button class="mo-search" id="search" ><i class="fa-solid fa-magnifying-glass" ></i></button>
+            </div>
+
+            <ul>
+                <li><a href="#"><i class="fa-solid fa-house"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-heart"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-cart-shopping"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-user"></i></a></li>
+            </ul>
+            <i class="fa-solid fa-list"></i>
+        </nav>
+    </header>
+
+
+     <div class="container">
+            
+        <% products.map((val , i)=>{ %>
+
+        <div class="card-main">
+          <div class="image-box">
+            <!-- <div class="like-icon" onclick="likekaro(this)">
+                <img src="./assets/images/heart-regular.svg" alt="like">
+            </div> -->
+            <img src="<%=val.image %>" alt="" class="main-image">
+          </div>
+          <div class="card-intro">
+            <div class="card-intro-top">
+              <div class="product-name">
+                  <h2><%= val.model%></h2>
+              </div>
+              <div class="dtl-box">
+                  <div class="product-reating">
+                      <i class="fa fa-star"></i>
+                      <i class="fa fa-star"></i>
+                      <i class="fa fa-star"></i>
+                      <i class="fa fa-star"></i>
+                      <i class="fa-solid fa-star-half"></i>
+                      </div>
+                      <%=val.reating%>
+                  <div class="reviwe-box">
+                      <i class="fa-regular fa-message"></i><span><%=val.massage%></span>
+                  </div>
+              </div>
+            </div>
+            <div class="card-intro-bottom">
+              <div class="right-intro">
+                <div class="dis">
+                    <div class="discount-box">
+                        <del><%=val.price%></del>
+                    </div>
+                    <div class="discount-pr"><%=val.discount%></div>
+                </div>
+                <div class="price-box">
+                    <h2><%= val.discountPrice%></h2>
+                </div>
+              </div>
+              <div class="buy-btn">
+                  <i class="fa-solid fa-cart-shopping"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+    
+
+       <% }) %>
+            
+        </div>
+
+
+
+</body>
+</html>
